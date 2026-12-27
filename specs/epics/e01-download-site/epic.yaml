@@ -1,7 +1,7 @@
 id: e01
 slug: e01-download-site
 title: GitHub Pages download site for clipper builds
-status: in-progress
+status: completed
 created: 2026-01-27
 
 objective: >
@@ -27,4 +27,4 @@ stories:
   - id: e01s01
     file: e01s01-download-site.md
     tasks: e01s01-tasks.yaml
-    status: failing
+    status: passing
