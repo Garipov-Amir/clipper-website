@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Video Clipper — Download</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #0f1115;
+    color: #e6e8ec;
+    line-height: 1.6;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+  h1 { font-size: 2.2rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
+  .subtitle { color: #9aa3af; margin: 0 0 .5rem; font-size: 1.05rem; }
+  #version { color: #7fb069; font-size: .95rem; margin: 0 0 2.5rem; }
+  #version:empty { display: none; margin: 0; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: #171a21;
+    border: 1px solid #262b36;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .os { font-size: 1.15rem; font-weight: 600; }
+  .meta { color: #9aa3af; font-size: .88rem; }
+  .meta code { color: #c8ceda; font-size: .82rem; word-break: break-all; }
+  a.btn {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    padding: .7rem 1rem;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background .15s;
+  }
+  a.btn:hover { background: #1d4ed8; }
+  footer {
+    border-top: 1px solid #262b36;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    color: #9aa3af;
+    font-size: .85rem;
+  }
+  footer a { color: #7fb069; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Smart Video Clipper</h1>
+  <p class="subtitle">Desktop smart video clipping workstation. Latest build, straight from CI.</p>
+  <p id="version" aria-live="polite"></p>
+
+  <div class="cards">
+    <div class="card">
+      <span class="os">macOS</span>
+      <span class="meta">Apple Silicon (arm64) · zip</span>
+      <span class="meta"><code>SmartVideoClipper-macos-arm64.zip</code></span>
+      <a class="btn" href="https://github.com/Garipov-Amir/clipper/releases/latest/download/SmartVideoClipper-macos-arm64.zip">Download for macOS</a>
+    </div>
+    <div class="card">
+      <span class="os">Windows</span>
+      <span class="meta">x64 · zip (portable)</span>
+      <span class="meta"><code>SmartVideoClipper-windows-x64.zip</code></span>
+      <a class="btn" href="https://github.com/Garipov-Amir/clipper/releases/latest/download/SmartVideoClipper-windows-x64.zip">Download for Windows</a>
+    </div>
+    <div class="card">
+      <span class="os">Linux</span>
+      <span class="meta">x64 · tar.gz</span>
+      <span class="meta"><code>SmartVideoClipper-linux-x64.tar.gz</code></span>
+      <a class="btn" href="https://github.com/Garipov-Amir/clipper/releases/latest/download/SmartVideoClipper-linux-x64.tar.gz">Download for Linux</a>
+    </div>
+  </div>
+
+  <footer>
+    Bundles FFmpeg built under <a href="https://github.com/Garipov-Amir/clipper">LGPL-2.1-or-later</a> —
+    source code: <a href="https://github.com/Garipov-Amir/clipper">github.com/Garipov-Amir/clipper</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var el = document.getElementById("version");
+  fetch("https://api.github.com/repos/Garipov-Amir/clipper/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (rel) {
+      var when = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
+      el.textContent = rel.name + (when ? " — " + when : "");
+    })
+    .catch(function () { el.textContent = ""; });
+})();
+</script>
+</body>
+</html>
