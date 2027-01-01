@@ -26,6 +26,14 @@ The site mirrors Clippy's flat, zero-radius studio styling with White Mode (defa
 
 Downloads are routed through Clippy's [itch.io page](https://ner0k1.itch.io/clippy) and the official itch.io embed widget (`https://itch.io/embed/5884630`), which automatically switches between White Mode and Dark Mode colors alongside the site theme.
 
+Permanent per-platform auto-latest redirect endpoints are hosted under `download/` for use as external file links on itch.io:
+
+- `https://garipov-amir.github.io/clipper-website/download/macos/`
+- `https://garipov-amir.github.io/clipper-website/download/windows/`
+- `https://garipov-amir.github.io/clipper-website/download/linux/`
+
+Each endpoint resolves the latest published asset from `Garipov-Amir/clipper-website/releases/latest`, validates the GitHub download URL, and starts the download automatically.
+
 `app.js` also reads `https://api.github.com/repos/Garipov-Amir/clipper-website/releases/latest` solely to keep the displayed release tag, publish date, and `SHA256SUMS.txt` verification link up to date.
 
 ## Local Preview

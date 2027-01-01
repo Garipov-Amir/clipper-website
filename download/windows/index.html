@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-platform="windows">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Downloading Clippy for Windows…</title>
+<link rel="icon" type="image/png" href="../../assets/icon-32.png">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('clippy-theme');
+    if (saved === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch (_) {}
+})();
+</script>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .dl-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+  .dl-card { width: 100%; max-width: 540px; background: var(--panel); border: 1px solid var(--divider); border-top: 2px solid var(--accent); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .dl-head { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+  .dl-card h1 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; }
+  .dl-status { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .dl-file { margin: 0; padding: 8px 10px; background: var(--well); border: 1px solid var(--divider); font-family: var(--mono); font-size: 12.5px; color: var(--ink); word-break: break-all; }
+  .dl-file:empty { display: none; }
+  .dl-links { display: flex; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); padding-top: 10px; border-top: 1px solid var(--divider); }
+  .dl-links a { color: var(--accent-ink); text-decoration: none; }
+  .dl-links a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<main class="dl-wrap">
+  <section class="dl-card" aria-labelledby="dl-title">
+    <div class="dl-head">
+      <img class="brand-icon" src="../../assets/icon-64.png" width="24" height="24" alt="" aria-hidden="true">
+      <span>Clippy</span>
+    </div>
+    <h1 id="dl-title">Latest release for Windows</h1>
+    <p class="dl-status" id="dl-status" role="status" aria-live="polite">Resolving latest Windows (x64) setup installer from GitHub Releases…</p>
+    <p class="dl-file" id="dl-file"></p>
+    <a class="btn btn-primary" id="dl-link" href="https://github.com/Garipov-Amir/clipper-website/releases/latest" rel="noopener">Download latest Windows installer</a>
+    <noscript>
+      <p class="dl-status">JavaScript is required for automatic redirect. Click the button above to download from the latest GitHub release.</p>
+    </noscript>
+    <div class="dl-links">
+      <a href="../../">Clippy home</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://ner0k1.itch.io/clippy" rel="noopener">itch.io page</a>
+      <span aria-hidden="true">·</span>
+      <a id="dl-checksums" href="https://github.com/Garipov-Amir/clipper-website/releases/latest" rel="noopener">SHA256SUMS.txt</a>
+    </div>
+  </section>
+</main>
+<script src="../redirect.js" defer></script>
+</body>
+</html>
