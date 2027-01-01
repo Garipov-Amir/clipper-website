@@ -6,24 +6,7 @@
   const LATEST_RELEASE_API = `https://api.github.com/repos/${RELEASES_REPO}/releases/latest`;
   const ALLOWED_DOWNLOAD_PREFIX = `/${RELEASES_REPO}/releases/download/`;
 
-  const PLATFORM_MATCHERS = {
-    macos: {
-      label: 'macOS',
-      match: (name) =>
-        /-macos-arm64\.dmg$/i.test(name) || /\.dmg$/i.test(name),
-    },
-    windows: {
-      label: 'Windows',
-      match: (name) =>
-        /-windows-x64-setup\.exe$/i.test(name) || /\.exe$/i.test(name),
-    },
-    linux: {
-      label: 'Linux',
-      match: (name) => /_amd64\.deb$/i.test(name) || /\.deb$/i.test(name),
-    },
-  };
-
-  function toSafeDownloadUrl(rawUrl) {
+  function toSafeReleaseAssetUrl(rawUrl) {
     if (typeof rawUrl !== 'string' || !rawUrl) return null;
     try {
       const parsed = new URL(rawUrl);
@@ -38,48 +21,9 @@
     return null;
   }
 
-  function detectVisitorPlatform() {
-    const platformHint =
-      (navigator.userAgentData && navigator.userAgentData.platform) ||
-      navigator.platform ||
-      navigator.userAgent ||
-      '';
-    if (/mac|iphone|ipad/i.test(platformHint)) return 'macos';
-    if (/win/i.test(platformHint)) return 'windows';
-    if (/linux|x11|cros/i.test(platformHint)) return 'linux';
-    return null;
-  }
-
-  function formatMegabytes(bytes) {
-    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) {
-      return '';
-    }
-    return `${(bytes / 1048576).toFixed(1)} MB`;
-  }
-
-  function initLatestReleaseDownloads() {
-    const visitorOs = detectVisitorPlatform();
-    const heroBtn = document.getElementById('hero-download-btn');
-    const heroLabel = document.getElementById('hero-download-label');
+  function initLatestReleaseMetadata() {
     const releaseStatus = document.getElementById('release-status');
     const checksumsLink = document.getElementById('checksums-link');
-
-    if (visitorOs && PLATFORM_MATCHERS[visitorOs]) {
-      const currentCard = document.querySelector(
-        `.download-card[data-os="${visitorOs}"]`
-      );
-      if (currentCard) {
-        currentCard.classList.add('is-current');
-        const cardBtn = currentCard.querySelector('.download-btn');
-        if (cardBtn) {
-          cardBtn.classList.remove('btn-secondary');
-          cardBtn.classList.add('btn-primary');
-        }
-      }
-      if (heroLabel) {
-        heroLabel.textContent = `Download for ${PLATFORM_MATCHERS[visitorOs].label}`;
-      }
-    }
 
     fetch(LATEST_RELEASE_API, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -107,52 +51,24 @@
           }
           if (releaseStatus) {
             releaseStatus.textContent = published
-              ? `Latest release: ${tag} — published ${published}`
-              : `Latest release: ${tag}`;
+              ? `Latest version: ${tag} (${published}) — macOS, Windows, and Linux builds on itch.io`
+              : `Latest version: ${tag} — macOS, Windows, and Linux builds on itch.io`;
           }
         }
 
         const assets = Array.isArray(release.assets) ? release.assets : [];
-
-        for (const [osKey, config] of Object.entries(PLATFORM_MATCHERS)) {
-          const asset = assets.find(
-            (item) => item && typeof item.name === 'string' && config.match(item.name)
-          );
-          if (!asset) continue;
-
-          const safeUrl = toSafeDownloadUrl(asset.browser_download_url);
-          const nameEl = document.querySelector(`[data-asset-name="${osKey}"]`);
-          const sizeEl = document.querySelector(`[data-asset-size="${osKey}"]`);
-          const linkEl = document.querySelector(`[data-asset-link="${osKey}"]`);
-
-          if (nameEl) nameEl.textContent = asset.name;
-          if (sizeEl) sizeEl.textContent = formatMegabytes(asset.size);
-          if (linkEl && safeUrl) {
-            linkEl.setAttribute('href', safeUrl);
-          }
-
-          if (visitorOs === osKey && heroBtn && safeUrl) {
-            heroBtn.setAttribute('href', safeUrl);
-            if (heroLabel) {
-              heroLabel.textContent = tag
-                ? `Download ${tag} for ${config.label}`
-                : `Download for ${config.label}`;
-            }
-          }
-        }
-
         const checksumAsset = assets.find(
           (item) => item && item.name === 'SHA256SUMS.txt'
         );
         const safeChecksumUrl = checksumAsset
-          ? toSafeDownloadUrl(checksumAsset.browser_download_url)
+          ? toSafeReleaseAssetUrl(checksumAsset.browser_download_url)
           : null;
         if (checksumsLink && safeChecksumUrl) {
           checksumsLink.setAttribute('href', safeChecksumUrl);
         }
       })
       .catch(() => {
-        // Static href fallbacks already point to /releases/latest.
+        // Static text and fallback links already work without API metadata.
       });
   }
 
@@ -163,8 +79,9 @@
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
+    const itchWidget = document.getElementById('itch-widget');
 
-    function syncScreenshots(theme) {
+    function syncThemeMedia(theme) {
       const attr = theme === 'dark' ? 'data-dark-src' : 'data-light-src';
 
       const images = document.querySelectorAll('img[data-light-src][data-dark-src]');
@@ -182,6 +99,13 @@
         const nextSrc = trigger.getAttribute(attr);
         if (nextSrc) {
           trigger.setAttribute('data-lightbox-src', nextSrc);
+        }
+      }
+
+      if (itchWidget) {
+        const nextWidgetSrc = itchWidget.getAttribute(attr);
+        if (nextWidgetSrc && itchWidget.getAttribute('src') !== nextWidgetSrc) {
+          itchWidget.setAttribute('src', nextWidgetSrc);
         }
       }
 
@@ -216,7 +140,7 @@
       if (toggleLabel) {
         toggleLabel.textContent = resolved === 'dark' ? 'Light' : 'Dark';
       }
-      syncScreenshots(resolved);
+      syncThemeMedia(resolved);
 
       if (persist) {
         try {
@@ -346,5 +270,5 @@
   initThemeSwitcher();
   initWorkspaceTabs();
   initLightbox();
-  initLatestReleaseDownloads();
+  initLatestReleaseMetadata();
 })();

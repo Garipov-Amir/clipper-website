@@ -22,15 +22,11 @@ The site mirrors Clippy's flat, zero-radius studio styling with White Mode (defa
         └── pages.yml           # Stages only public site files into _site/ and deploys to GitHub Pages
 ```
 
-## Automatic Latest Release Downloads
+## Distribution via itch.io
 
-`app.js` queries `https://api.github.com/repos/Garipov-Amir/clipper-website/releases/latest` at page load, validates every download URL against `https://github.com/Garipov-Amir/clipper-website/releases/download/`, and automatically binds:
+Downloads are routed through Clippy's [itch.io page](https://ner0k1.itch.io/clippy) and the official itch.io embed widget (`https://itch.io/embed/5884630`), which automatically switches between White Mode and Dark Mode colors alongside the site theme.
 
-- Hero primary CTA and platform card highlight for the visitor's OS (`macOS`, `Windows`, `Linux`)
-- Exact direct download URLs, installer filenames, and file sizes for `.dmg`, `-setup.exe`, and `_amd64.deb`
-- Direct `SHA256SUMS.txt` checksum verification link and release tag/date badges
-
-All links default to `https://github.com/Garipov-Amir/clipper-website/releases/latest` as a static fallback if JavaScript is disabled or the GitHub API is unreachable.
+`app.js` also reads `https://api.github.com/repos/Garipov-Amir/clipper-website/releases/latest` solely to keep the displayed release tag, publish date, and `SHA256SUMS.txt` verification link up to date.
 
 ## Local Preview
 

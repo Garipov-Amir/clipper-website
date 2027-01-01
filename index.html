@@ -61,16 +61,16 @@
           <a
             class="btn btn-primary"
             id="hero-download-btn"
-            href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
+            href="https://ner0k1.itch.io/clippy"
             rel="noopener"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-            <span id="hero-download-label">Download latest release</span>
+            <span>Download on itch.io</span>
           </a>
           <a class="btn btn-secondary" href="#workspace">Explore the workspace</a>
         </div>
         <p class="hero-meta" id="hero-release-meta">
-          <span data-release-version>Latest release</span> · macOS (Apple Silicon) · Windows x64 · Ubuntu Linux
+          <span data-release-version>v1.0.2</span> · macOS (Apple Silicon) · Windows x64 · Ubuntu Linux
         </p>
       </div>
 
@@ -480,99 +480,84 @@
       </div>
     </section>
 
-    <!-- Download -->
+    <!-- Download via itch.io -->
     <section id="download" aria-labelledby="download-heading">
       <div class="section-head">
         <div>
-          <h2 id="download-heading">Download Clippy</h2>
-          <p class="release-line" id="release-status">Latest desktop installers — updated automatically from GitHub Releases</p>
+          <h2 id="download-heading">Get Clippy on itch.io</h2>
+          <p class="release-line" id="release-status">Latest version: v1.0.2 — macOS, Windows, and Linux builds hosted via itch.io</p>
         </div>
         <a
           class="text-link"
-          href="https://github.com/Garipov-Amir/clipper-website/releases"
+          href="https://ner0k1.itch.io/clippy"
           rel="noopener"
         >
-          All releases &amp; changelog →
+          Visit itch.io page →
         </a>
       </div>
 
-      <div class="download-grid">
-        <article class="download-card" data-os="macos">
-          <div class="download-card-head">
-            <h3>macOS</h3>
-            <span class="platform-badge">Your platform</span>
+      <div class="itch-layout">
+        <div class="itch-widget-card">
+          <div class="itch-embed-shell">
+            <iframe
+              id="itch-widget"
+              class="itch-embed"
+              title="Clippy by Ner0K1 on itch.io"
+              src="https://itch.io/embed/5884630?border_width=0&amp;bg_color=ffffff&amp;fg_color=141414&amp;link_color=1d56c6&amp;border_color=c8c8c2"
+              data-light-src="https://itch.io/embed/5884630?border_width=0&amp;bg_color=ffffff&amp;fg_color=141414&amp;link_color=1d56c6&amp;border_color=c8c8c2"
+              data-dark-src="https://itch.io/embed/5884630?dark=true&amp;border_width=0&amp;bg_color=1a1a1a&amp;fg_color=f0f0ec&amp;link_color=3a76eb&amp;border_color=343434"
+              width="552"
+              height="167"
+              loading="lazy"
+            ><a href="https://ner0k1.itch.io/clippy">Clippy by Ner0K1</a></iframe>
           </div>
-          <p class="download-spec">Apple Silicon (arm64) · .dmg installer</p>
-          <p class="download-file">
-            <span class="file-name" data-asset-name="macos">Clippy-macos-arm64.dmg</span>
-            <span class="file-size" data-asset-size="macos"></span>
-          </p>
-          <a
-            class="btn btn-secondary download-btn"
-            data-asset-link="macos"
-            href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
-            rel="noopener"
-          >
-            Download for macOS
-          </a>
-          <details class="install-note">
-            <summary>First launch</summary>
+          <div class="itch-widget-foot">
+            <ul class="platform-tags" aria-label="Supported desktop installers">
+              <li>macOS arm64 · <code>.dmg</code></li>
+              <li>Windows x64 · <code>.exe</code></li>
+              <li>Ubuntu / Debian x64 · <code>.deb</code></li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://ner0k1.itch.io/clippy"
+              rel="noopener"
+            >
+              Download on itch.io
+            </a>
+          </div>
+        </div>
+
+        <aside class="install-guide-card" aria-label="Platform install notes">
+          <h3>First-launch notes</h3>
+          <p class="install-intro">Every installer bundles LGPL-2.1+ FFmpeg &amp; ffprobe and runs 100% offline — no account, no cloud uploads.</p>
+
+          <details class="install-note" name="install-guide" open>
+            <summary>macOS (Apple Silicon · .dmg)</summary>
             <p>Open the <code>.dmg</code> and drag <code>Clippy.app</code> into <code>/Applications</code>. Because builds are ad-hoc signed, right-click <code>Clippy.app</code> → <strong>Open</strong> on first launch (or allow it in System Settings → Privacy &amp; Security).</p>
           </details>
-        </article>
 
-        <article class="download-card" data-os="windows">
-          <div class="download-card-head">
-            <h3>Windows</h3>
-            <span class="platform-badge">Your platform</span>
-          </div>
-          <p class="download-spec">Windows 10/11 x64 · Setup installer (.exe)</p>
-          <p class="download-file">
-            <span class="file-name" data-asset-name="windows">Clippy-windows-x64-setup.exe</span>
-            <span class="file-size" data-asset-size="windows"></span>
-          </p>
-          <a
-            class="btn btn-secondary download-btn"
-            data-asset-link="windows"
-            href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
-            rel="noopener"
-          >
-            Download for Windows
-          </a>
-          <details class="install-note">
-            <summary>First launch</summary>
-            <p>Run the installer (no admin rights required; upgrades replace previous installs in place). If Microsoft Defender SmartScreen appears, choose <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+          <details class="install-note" name="install-guide">
+            <summary>Windows (x64 · .exe installer)</summary>
+            <p>Run the setup installer (no admin rights required; upgrades replace previous installs in place). If Microsoft Defender SmartScreen appears, choose <strong>More info</strong> → <strong>Run anyway</strong>.</p>
           </details>
-        </article>
 
-        <article class="download-card" data-os="linux">
-          <div class="download-card-head">
-            <h3>Linux</h3>
-            <span class="platform-badge">Your platform</span>
-          </div>
-          <p class="download-spec">Ubuntu / Debian x64 · .deb package</p>
-          <p class="download-file">
-            <span class="file-name" data-asset-name="linux">clippy_amd64.deb</span>
-            <span class="file-size" data-asset-size="linux"></span>
-          </p>
-          <a
-            class="btn btn-secondary download-btn"
-            data-asset-link="linux"
-            href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
-            rel="noopener"
-          >
-            Download for Linux
-          </a>
-          <details class="install-note">
-            <summary>First launch</summary>
+          <details class="install-note" name="install-guide">
+            <summary>Linux (Ubuntu / Debian x64 · .deb)</summary>
             <p>Install with <code>sudo apt install ./clippy_*.deb</code> so <code>libmpv</code> and GTK dependencies are resolved automatically, then launch <code>clippy</code> from your app launcher or terminal.</p>
           </details>
-        </article>
+        </aside>
       </div>
 
       <div class="download-meta-bar">
-        <p>Every installer bundles LGPL-2.1+ FFmpeg &amp; ffprobe and runs 100% offline — no account, no telemetry, no cloud uploads.</p>
+        <p>Built for long multi-track recordings with in-app update checks and SHA-256 verified installers.</p>
         <div class="download-meta-links">
+          <a
+            href="https://ner0k1.itch.io/clippy"
+            rel="noopener"
+          >
+            ner0k1.itch.io/clippy
+          </a>
+          <span aria-hidden="true">·</span>
           <a
             id="checksums-link"
             href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
@@ -582,7 +567,7 @@
           </a>
           <span aria-hidden="true">·</span>
           <a
-            href="https://github.com/Garipov-Amir/clipper-website/releases/latest"
+            href="https://github.com/Garipov-Amir/clipper-website/releases"
             rel="noopener"
           >
             Release notes
